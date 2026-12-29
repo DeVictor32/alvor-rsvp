@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Élise & Marc — RSVP</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ivory:#F6F1E7;
+  --forest:#1F2822;
+  --gold:#B89B63;
+  --gold-text:#7A6330;
+  --blush:#E9D8D0;
+  --charcoal:#16191A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  background:var(--ivory);
+  color:var(--charcoal);
+  line-height:1.6;
+}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500}
+img{display:block;max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  max-width:760px;margin:0 auto;padding:22px 24px 0;
+}
+.monogram{
+  font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.14em;
+  color:var(--forest);
+}
+.lang-btn{
+  font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.22em;
+  background:none;border:1px solid var(--gold);color:var(--gold-text);
+  padding:7px 16px;border-radius:999px;cursor:pointer;
+}
+.hero{text-align:center;padding:44px 24px 8px}
+.eyebrow{
+  font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-text);
+}
+.hero h1{
+  font-size:clamp(44px,9vw,72px);line-height:1.05;color:var(--forest);margin:14px 0 6px;
+}
+.hero h1 em{font-style:italic;color:var(--gold-text)}
+.arch{
+  width:min(340px,80vw);margin:30px auto 0;
+  border:1px solid var(--gold);border-radius:999px 999px 0 0;
+  padding:10px;
+}
+.arch img{
+  width:100%;height:420px;object-fit:cover;object-position:center 30%;
+  border-radius:999px 999px 0 0;
+}
+.hero-date{
+  margin-top:28px;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--forest);
+}
+.hero-venue{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-text);margin-top:6px}
+.countdown{
+  display:flex;justify-content:center;gap:clamp(20px,6vw,44px);
+  margin:38px auto 0;padding:22px 0;
+  border-top:1px solid var(--blush);border-bottom:1px solid var(--blush);
+  max-width:560px;text-align:center;
+}
+.cd-num{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--forest);line-height:1}
+.cd-lab{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-text);margin-top:6px}
+.section{padding:52px 0 0;text-align:center}
+.section h2{font-size:34px;color:var(--forest)}
+.section h2 em{font-style:italic;color:var(--gold-text)}
+.rule{width:56px;height:1px;background:var(--gold);margin:16px auto 0}
+.schedule{max-width:440px;margin:28px auto 0;text-align:left}
+.schedule li{
+  display:flex;gap:20px;padding:13px 2px;list-style:none;
+  border-bottom:1px solid var(--blush);align-items:baseline;
+}
+.schedule li:last-child{border-bottom:none}
+.sch-time{
+  font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold-text);
+  min-width:64px;
+}
+.sch-what{font-size:15px;letter-spacing:.04em}
+.venue-box{margin-top:30px;font-size:15px}
+.venue-box strong{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--forest);display:block}
+.maps-link{
+  display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-text);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px;
+}
+
+.deadline{margin-top:18px;font-size:14px;letter-spacing:.06em;color:var(--gold-text)}
+form{max-width:480px;margin:30px auto 0;text-align:left}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+.choice-card{
+  border:1px solid var(--blush);background:#fff;padding:18px 12px;text-align:center;
+  cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--forest);
+  transition:border-color .2s,background .2s;
+}
+.choice-card input{position:absolute;opacity:0;pointer-events:none}
+.choice-card.selected{border-color:var(--gold);background:var(--blush)}
+.field{display:block;margin-top:18px}
+.field span{
+  display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-text);margin-bottom:7px;
+}
+.field input,.field select,.field textarea{
+  width:100%;font-family:'Jost',sans-serif;font-size:16px;font-weight:300;
+  padding:12px 14px;border:1px solid var(--blush);background:#fff;color:var(--charcoal);
+  border-radius:0;appearance:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--gold);
+}
+.form-note{min-height:20px;margin-top:14px;font-size:13px;color:#A33B2E;text-align:center}
+.submit-btn{
+  display:block;width:100%;margin-top:10px;padding:16px;
+  font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.26em;text-transform:uppercase;
+  background:var(--forest);color:var(--ivory);border:none;cursor:pointer;
+}
+.submit-btn:hover{background:var(--charcoal)}
+.thanks{
+  max-width:480px;margin:30px auto 0;padding:34px 26px;text-align:center;
+  border:1px solid var(--gold);background:#fff;
+}
+.thanks-title{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--forest)}
+.thanks p{margin-top:8px;font-size:15px}
+footer{
+  margin-top:64px;padding:34px 24px 40px;text-align:center;
+  border-top:1px solid var(--blush);
+}
+footer .monogram{font-size:26px}
+.footer-date{
+  margin-top:8px;font-size:12px;letter-spacing:.3em;color:var(--gold-text);
+}
+.footer-note{margin-top:10px;font-size:12px;color:#8A8378}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="monogram" id="monogram">É & M</div>
+  <button class="lang-btn" id="langBtn" type="button">EN</button>
+</header>
+<section class="hero">
+  <p class="eyebrow" data-i18n="eyebrow">Nous nous marions</p>
+  <h1 id="heroNames"></h1>
+  <div class="arch"><img id="heroPhoto" src="hero.jpg" alt="Élise & Marc"></div>
+  <p class="hero-date" id="heroDate"></p>
+  <p class="hero-venue" id="heroVenue"></p>
+</section>
+<div class="wrap">
+  <div class="countdown">
+    <div><div class="cd-num" id="cdD">–</div><div class="cd-lab" data-i18n="days">Jours</div></div>
+    <div><div class="cd-num" id="cdH">–</div><div class="cd-lab" data-i18n="hours">Heures</div></div>
+    <div><div class="cd-num" id="cdM">–</div><div class="cd-lab" data-i18n="mins">Minutes</div></div>
+    <div><div class="cd-num" id="cdS">–</div><div class="cd-lab" data-i18n="secs">Secondes</div></div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <h2 data-i18n="dayTitle">Le <em>jour J</em></h2>
+    <div class="rule"></div>
+    <ul class="schedule" id="scheduleList"></ul>
+    <div class="venue-box">
+      <strong id="venueName"></strong>
+      <span id="venueAddress"></span><br>
+      <a class="maps-link" id="mapsLink" href="#" target="_blank" rel="noopener" data-i18n="directions">Itinéraire</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rsvp">
+  <div class="wrap">
+    <h2 data-i18n="formTitle">Répondez, <em>s'il vous plaît</em></h2>
+    <div class="rule"></div>
+    <p class="deadline" id="deadlineLine"></p>
+
+    <form id="rsvpForm" novalidate>
+      <div class="choices">
+        <label class="choice-card">
+          <input type="radio" name="attending" value="yes">
+          <span data-i18n="accept">Oui, avec joie</span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="attending" value="no">
+          <span data-i18n="decline">Hélas, je ne pourrai pas</span>
+        </label>
+      </div>
+
+      <label class="field">
+        <span data-i18n="yourName">Votre nom</span>
+        <input type="text" name="name" id="guestName" autocomplete="name">
+      </label>
+
+      <label class="field">
+        <span data-i18n="yourEmail">Votre email</span>
+        <input type="email" name="email" id="guestEmail" autocomplete="email">
+      </label>
+
+      <div id="acceptFields" hidden>
+        <label class="field">
+          <span data-i18n="guests">Nombre d'invités (vous inclus)</span>
+          <select name="guests" id="guestCount">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="dietary">Allergies ou régime particulier ?</span>
+          <input type="text" name="dietary" id="guestDietary">
+        </label>
+      </div>
+
+      <label class="field">
+        <span data-i18n="message">Un mot pour les mariés</span>
+        <textarea name="message" id="guestMessage" rows="3"></textarea>
+      </label>
+
+      <p class="form-note" id="formNote"></p>
+      <button class="submit-btn" type="submit" data-i18n="send">Envoyer ma réponse</button>
+    </form>
+
+    <div class="thanks" id="thanksBox" hidden>
+      <p class="thanks-title" id="thanksTitle"></p>
+      <p id="thanksText"></p>
+    </div>
+  </div>
+
+  <footer>
+  <div class="monogram" id="footerMonogram">É & M</div>
+  <p class="footer-date" id="footerDate"></p>
+  <p class="footer-note" data-i18n="footerNote">Nous avons hâte de célébrer avec vous.</p>
+</footer>
+</section>
+</div>
+
+
+
+
+
+
+<script>
+/* ============================================================
+   CONFIG — the couple edits everything in this block.
+   Names, dates, venue, schedule and texts live here only.
+   ============================================================ */
+const CONFIG = {
+  coupleNames: "Élise & Marc",
+  monogram: "É & M",
+  heroPhoto: "hero.jpg",
+  weddingISO: "2027-09-18T16:00:00+02:00",
+  weddingDate: { fr: "Samedi 18 septembre 2027", en: "Saturday, 18 September 2027" },
+  footerDate: "18 · 09 · 2027",
+  venueName: "Château de Villette",
+  venuePlace: "Château de Villette — Condécourt, France",
+  venueAddress: "2 rue de la Mairie, 95450 Condécourt — parking sur place",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Chateau+de+Villette+Condecourt",
+  deadline: { fr: "1er août 2027", en: "1 August 2027" },
+  formEndpoint: "",
+  schedule: [
+    { time: "16:00", fr: "Cérémonie", en: "Ceremony" },
+    { time: "17:00", fr: "Cocktail dans les jardins", en: "Cocktail in the gardens" },
+    { time: "19:30", fr: "Dîner", en: "Dinner" },
+    { time: "22:00", fr: "Soirée dansante", en: "Dancing" }
+  ]
+};
+
+const TEXTS = {
+  fr: {
+    eyebrow: "Nous nous marions",
+    days: "Jours", hours: "Heures", mins: "Minutes", secs: "Secondes",
+    dayTitle: "Le <em>jour J</em>",
+    directions: "Itinéraire",
+    formTitle: "Répondez, <em>s'il vous plaît</em>",
+    accept: "Oui, avec joie",
+    decline: "Hélas, je ne pourrai pas",
+    yourName: "Votre nom",
+    yourEmail: "Votre email",
+    guests: "Nombre d'invités (vous inclus)",
+    dietary: "Allergies ou régime particulier ?",
+    message: "Un mot pour les mariés",
+    send: "Envoyer ma réponse",
+    footerNote: "Nous avons hâte de célébrer avec vous.",
+    deadlineLine: "Merci de répondre avant le ",
+    noteMissing: "Merci de choisir une réponse, votre nom et un email valide.",
+    thanksTitle: "Merci, ",
+    thanksYes: "Votre présence est le plus beau des cadeaux. Nous avons hâte de célébrer avec vous.",
+    thanksNo: "Vous nous manquerez. Merci de nous avoir répondu."
+  },
+  en: {
+    eyebrow: "We are getting married",
+    days: "Days", hours: "Hours", mins: "Minutes", secs: "Seconds",
+    dayTitle: "The <em>big day</em>",
+    directions: "Get directions",
+    formTitle: "Kindly <em>reply</em>",
+    accept: "Joyfully accepts",
+    decline: "Regretfully declines",
+    yourName: "Your name",
+    yourEmail: "Your email",
+    guests: "Number of guests (including you)",
+    dietary: "Allergies or dietary needs?",
+    message: "A note for the couple",
+    send: "Send my reply",
+    footerNote: "We cannot wait to celebrate with you.",
+    deadlineLine: "Please reply by ",
+    noteMissing: "Please choose a reply, your name and a valid email.",
+    thanksTitle: "Thank you, ",
+    thanksYes: "Your presence is the greatest gift. We cannot wait to celebrate with you.",
+    thanksNo: "You will be missed. Thank you for letting us know."
+  }
+};
+
+
+
+
+
+
+
+
+let lang = "fr";
+const $ = function(id){ return document.getElementById(id); };
+
+function fillStatic(){
+  $("heroNames").innerHTML = CONFIG.coupleNames.replace("&", "<em>&</em>");
+  $("monogram").textContent = CONFIG.monogram;
+  $("footerMonogram").textContent = CONFIG.monogram;
+  $("heroPhoto").src = CONFIG.heroPhoto;
+  $("heroDate").textContent = CONFIG.weddingDate[lang];
+  $("heroVenue").textContent = CONFIG.venuePlace;
+  $("venueName").textContent = CONFIG.venueName;
+  $("venueAddress").textContent = CONFIG.venueAddress;
+  $("mapsLink").href = CONFIG.mapsUrl;
+  $("footerDate").textContent = CONFIG.footerDate;
+  $("deadlineLine").textContent = TEXTS[lang].deadlineLine + CONFIG.deadline[lang] + ".";
+}
+
+function renderSchedule(){
+  $("scheduleList").innerHTML = CONFIG.schedule.map(function(item){
+    return '<li><span class="sch-time">' + item.time + '</span><span class="sch-what">' + item[lang] + '</span></li>';
+  }).join("");
+}
+
+function applyTexts(){
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    const key = el.getAttribute("data-i18n");
+    if (TEXTS[lang][key]) el.innerHTML = TEXTS[lang][key];
+  });
+}
+
+function setLang(newLang){
+  lang = newLang;
+  document.documentElement.lang = newLang;
+  $("langBtn").textContent = newLang === "fr" ? "EN" : "FR";
+  fillStatic();
+  renderSchedule();
+  applyTexts();
+}
+
+$("langBtn").addEventListener("click", function(){
+  setLang(lang === "fr" ? "en" : "fr");
+});
+
+/* Countdown */
+function tick(){
+  const diff = new Date(CONFIG.weddingISO) - new Date();
+  const total = Math.max(0, Math.floor(diff / 1000));
+  const d = Math.floor(total / 86400);
+  const h = Math.floor(total % 86400 / 3600);
+  const m = Math.floor(total % 3600 / 60);
+  const s = total % 60;
+  $("cdD").textContent = d;
+  $("cdH").textContent = String(h).padStart(2, "0");
+  $("cdM").textContent = String(m).padStart(2, "0");
+  $("cdS").textContent = String(s).padStart(2, "0");
+}
+setInterval(tick, 1000);
+
+/* Accept / decline cards */
+document.querySelectorAll('input[name="attending"]').forEach(function(radio){
+  radio.addEventListener("change", function(){
+    document.querySelectorAll(".choice-card").forEach(function(card){
+      card.classList.remove("selected");
+    });
+    radio.closest(".choice-card").classList.add("selected");
+    $("acceptFields").hidden = radio.value !== "yes";
+  });
+});
+
+/* Submit */
+$("rsvpForm").addEventListener("submit", function(event){
+  event.preventDefault();
+  const chosen = document.querySelector('input[name="attending"]:checked');
+  const name = $("guestName").value.trim();
+  const email = $("guestEmail").value.trim();
+  if (!chosen || !name || email.indexOf("@") === -1){
+    $("formNote").textContent = TEXTS[lang].noteMissing;
+    return;
+  }
+  $("formNote").textContent = "";
+  if (CONFIG.formEndpoint){
+    fetch(CONFIG.formEndpoint, {
+      method: "POST",
+      body: new FormData($("rsvpForm")),
+      headers: { "Accept": "application/json" }
+    }).catch(function(){});
+  }
+  $("rsvpForm").hidden = true;
+  $("thanksTitle").textContent = TEXTS[lang].thanksTitle + name.split(" ")[0] + " !";
+  $("thanksText").textContent = chosen.value === "yes" ? TEXTS[lang].thanksYes : TEXTS[lang].thanksNo;
+  $("thanksBox").hidden = false;
+  $("thanksBox").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+/* Start */
+setLang("fr");
+tick();
+</script>
+</body>
+</html>
+
